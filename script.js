@@ -53,8 +53,9 @@ addButtons.forEach((button) => {
 const themeButton = document.getElementById("themeButton");
 const htmlElement = document.documentElement;
 
-// Update theme button icon
 function updateThemeIcon() {
+  if (!themeButton) return;
+
   const isDark = htmlElement.classList.contains("dark");
 
   themeButton.textContent = isDark ? "☀️" : "🌙";
@@ -65,7 +66,6 @@ function updateThemeIcon() {
   );
 }
 
-// Toggle between dark and light mode
 if (themeButton) {
   updateThemeIcon();
 
@@ -79,5 +79,35 @@ if (themeButton) {
     localStorage.setItem("panto-theme", currentTheme);
 
     updateThemeIcon();
+  });
+}
+
+// Product Search functionality
+const productSearch = document.getElementById("productSearch");
+const productCards = document.querySelectorAll(".productCard");
+const searchMessage = document.getElementById("searchMessage");
+
+if (productSearch && searchMessage) {
+  productSearch.addEventListener("input", () => {
+    const searchValue = productSearch.value.trim().toLowerCase();
+
+    let visibleProducts = 0;
+
+    productCards.forEach((card) => {
+      const productName = card.textContent.toLowerCase();
+
+      const matches = productName.includes(searchValue);
+
+      card.classList.toggle("hidden", !matches);
+
+      if (matches) {
+        visibleProducts++;
+      }
+    });
+
+    searchMessage.classList.toggle(
+      "hidden",
+      visibleProducts !== 0
+    );
   });
 }
