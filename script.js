@@ -7,14 +7,13 @@ if (menuButton && mobileMenu) {
   menuButton.addEventListener("click", () => {
     const isHidden = mobileMenu.classList.toggle("hidden");
 
-    // Update accessibility attributes
     menuButton.setAttribute("aria-expanded", String(!isHidden));
+
     menuButton.setAttribute(
       "aria-label",
       isHidden ? "Open navigation menu" : "Close navigation menu"
     );
 
-    // Change menu icon
     menuButton.textContent = isHidden ? "☰" : "✕";
   });
 
@@ -24,8 +23,10 @@ if (menuButton && mobileMenu) {
   mobileLinks.forEach((link) => {
     link.addEventListener("click", () => {
       mobileMenu.classList.add("hidden");
+
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Open navigation menu");
+
       menuButton.textContent = "☰";
     });
   });
@@ -47,3 +48,36 @@ addButtons.forEach((button) => {
     button.setAttribute("aria-label", "Product added");
   });
 });
+
+// Dark Mode functionality
+const themeButton = document.getElementById("themeButton");
+const htmlElement = document.documentElement;
+
+// Update theme button icon
+function updateThemeIcon() {
+  const isDark = htmlElement.classList.contains("dark");
+
+  themeButton.textContent = isDark ? "☀️" : "🌙";
+
+  themeButton.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light mode" : "Switch to dark mode"
+  );
+}
+
+// Toggle between dark and light mode
+if (themeButton) {
+  updateThemeIcon();
+
+  themeButton.addEventListener("click", () => {
+    htmlElement.classList.toggle("dark");
+
+    const currentTheme = htmlElement.classList.contains("dark")
+      ? "dark"
+      : "light";
+
+    localStorage.setItem("panto-theme", currentTheme);
+
+    updateThemeIcon();
+  });
+}
