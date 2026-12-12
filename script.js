@@ -2,27 +2,48 @@
 const menuButton = document.getElementById("menuButton");
 const mobileMenu = document.getElementById("mobileMenu");
 
-// Open and close the mobile menu
-menuButton.addEventListener("click", () => {
-  mobileMenu.classList.toggle("hidden");
-});
+// Mobile menu functionality
+if (menuButton && mobileMenu) {
+  menuButton.addEventListener("click", () => {
+    const isHidden = mobileMenu.classList.toggle("hidden");
 
-// Close the mobile menu after clicking a link
-const mobileLinks = mobileMenu.querySelectorAll("a");
+    // Update accessibility attributes
+    menuButton.setAttribute("aria-expanded", String(!isHidden));
+    menuButton.setAttribute(
+      "aria-label",
+      isHidden ? "Open navigation menu" : "Close navigation menu"
+    );
 
-mobileLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileMenu.classList.add("hidden");
+    // Change menu icon
+    menuButton.textContent = isHidden ? "☰" : "✕";
   });
-});
 
-// Product buttons
+  // Close menu after clicking a link
+  const mobileLinks = mobileMenu.querySelectorAll("a");
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      menuButton.textContent = "☰";
+    });
+  });
+}
+
+// Product buttons functionality
 const addButtons = document.querySelectorAll(".addButton");
 
 addButtons.forEach((button) => {
   button.addEventListener("click", () => {
     button.textContent = "✓";
     button.disabled = true;
+
+    button.classList.add(
+      "opacity-60",
+      "cursor-not-allowed"
+    );
+
     button.setAttribute("aria-label", "Product added");
   });
 });
